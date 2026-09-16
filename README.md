@@ -2,6 +2,11 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21269651.svg)](https://doi.org/10.5281/zenodo.21269651)
 
+### Related publications by the author
+
+- Goel R. *Readability and Clinical Accuracy of AI-Generated Hospital Discharge Instructions: An Audit of Three Large Language Models.* International Journal for Quality in Health Care. 2026. [doi:10.1093/intqhc/mzag140](https://doi.org/10.1093/intqhc/mzag140)
+- Goel R. *Assessing the Readability of AI-Generated Medication Counselling for Common Medicaid Drug Classes.* Proc (Bayl Univ Med Cent). 2026. [PMID 42454787](https://pubmed.ncbi.nlm.nih.gov/42454787/) · [doi:10.1080/08998280.2026.2703446](https://doi.org/10.1080/08998280.2026.2703446)
+
 **Research question.** Does stratifying Medicare's Hospital Readmissions Reduction Program (HRRP)
 by **community social vulnerability (SVI)** instead of dual-eligible proportion change which
 hospitals are penalized for excess readmissions - and does it shift penalty burden off hospitals
