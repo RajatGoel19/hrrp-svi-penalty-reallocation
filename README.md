@@ -188,7 +188,7 @@ so the reallocation is **not specific to SVI** (`outputs/tables/sensitivity_inde
 **Submission-ready paper:** `Stratifying Hospital Readmission Penalties by Community Social Vulnerability.docx` (and matching `.pdf`) - full Word
 manuscript with abstract, Background, Methods, Results (real numbers), Discussion, Limitations,
 Conclusion, declarations, references, Tables 1–3, and Figure 1. Authors: Rajat Goel, Jess Schwartz,
-Aashis Luitel, Joseph Tronco (University of the Cumberlands).
+Aashis Luitel (University of the Cumberlands).
 Working drafts: `paper1_methods.md`, `paper1_outline.md`, `references.md`. (The superseded FY2021 `paper1_results_preliminary.md` has been moved to `Archive/`.)
 
 *Status: pipeline runs end-to-end on real public data; primary finding validated against CMS's own penalties.*

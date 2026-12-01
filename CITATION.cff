@@ -19,9 +19,6 @@ authors:
   - given-names: Aashis
     family-names: Luitel
     affiliation: University of the Cumberlands
-  - given-names: Joseph
-    family-names: Tronco
-    affiliation: Clarkson University, Potsdam, NY, USA
 version: 1.0.7
 doi: 10.5281/zenodo.21269651
 date-released: "2026-09-06"
@@ -44,7 +41,5 @@ preferred-citation:
       family-names: Schwartz
     - given-names: Aashis
       family-names: Luitel
-    - given-names: Joseph
-      family-names: Tronco
   year: 2026
-  notes: "Manuscript under review at Health Affairs Scholar."
+  notes: "Manuscript under revision."
