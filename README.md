@@ -89,6 +89,7 @@ All inputs are public and are bundled under `data/`, so nothing is downloaded at
 | `data/external/hsaf_2023/Hospital_Service_Area_2023.csv.gz` | CMS Hospital Service Area File, 2023 | Medicare inpatient cases by hospital and beneficiary ZIP code (patient-origin SVI) |
 | `data/external/SVI_2022_US_county.csv` | CDC/ATSDR Social Vulnerability Index 2022, counties | Overall and theme percentile ranks |
 | `data/external/census_zcta_county/tab20_zcta520_county20_natl.txt` | US Census Bureau, 2020 ZCTA to county relationship file | ZIP code to county |
+| `data/external/svi_zcta/SVI_2022_US_ZCTA.csv.gz` | CDC/ATSDR Social Vulnerability Index 2022, ZIP Code Tabulation Areas | ZIP-level patient-origin SVI |
 | `data/raw/hospital_readmissions.csv` | CMS Provider Data Catalog, HRRP measure file | Kept for reference; not used by the current analysis |
 
 The Area Deprivation Index (Neighborhood Atlas, 2023, version 4.0.1) is used in one sensitivity analysis. Its terms do not allow
@@ -124,6 +125,9 @@ payments, an approximation to base operating DRG payments; the neutrality modifi
 
 Patient-origin SVI. The case-weighted mean county SVI of the ZIP codes where a hospital's Medicare inpatients live, from the Hospital
 Service Area File. CMS suppresses cells of 1 to 10 cases; the analysis is repeated with 1, 5 and 10 cases in every suppressed cell.
+A ZIP-level version takes the SVI rank of each ZIP code's own tabulation area, so it varies within a county. With it, penalties in
+the most vulnerable fifth of counties change by −3.1%
+(−7.8 to 1.6), against −6.3% with the county-based version.
 
 Uncertainty. Counties are resampled with replacement, all hospitals in a county together. In each resample the current design (fifths by
 dual share, their medians, the published neutrality modifier) and the alternative design are both rebuilt, and the change is the

@@ -238,7 +238,7 @@ def county_bootstrap(df: pd.DataFrame, group_fn, weight_col: str = "pay", reps: 
     cluster = use[cluster_col].astype(object).where(use[cluster_col].notna(), "hospital " + use["ccn"].astype(str))
     codes, uniq = pd.factorize(cluster)
     members = [np.flatnonzero(codes == c) for c in range(len(uniq))]
-    slim = use[[c for c in ("svi_overall", "svi_po", "dual_proportion", "peer_group", "svi_t1", "svi_t2",
+    slim = use[[c for c in ("svi_overall", "svi_po", "svi_po_zip", "dual_proportion", "peer_group", "svi_t1", "svi_t2",
                             "svi_t3", "svi_t4", "adi_county") if c in use.columns]]
     metrics = ("mean_delta_pp", "net_share_own", "net_share_total", "pct_higher", "pct_lower")
 

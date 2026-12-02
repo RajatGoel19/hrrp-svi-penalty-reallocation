@@ -588,6 +588,28 @@ def run(reps: int) -> dict:
         "county_svi_same_hospitals": bootstrap_gap(b_same, R["patient_origin"]["design_hospital_county_same_hospitals"])}
     for b in (main["bootstrap"], R["bootstrap_supplement"], R["bootstrap_patient_origin"]):
         b.pop("_draws", None)
+    # patient-origin index built from ZIP-level (ZCTA) SVI ranks, which varies within a county
+    if df["svi_po_zip"].notna().any():
+        z_ok = df["svi_po_zip"].notna() & (df["po_zip_mapped_share"] >= PO_MIN_SHARE) & df["svi_overall"].notna()
+        zf = df.copy()
+        zf.loc[~z_ok, "svi_po_zip"] = np.nan
+        sub = df[z_ok]
+        r_z = A.simulate(sub, A.groups_quantile(sub, "svi_po_zip"), "pay")
+        z_sum = design_summary("ZIP-level patient-origin SVI fifths", r_z, svi_q, df["peer_group"])
+        multi = sub.groupby("county_fips")["ccn"].transform("size") > 1
+        within = sub[multi].groupby("county_fips")
+        R["patient_origin_zip"] = {
+            "n_meeting_coverage": int(z_ok.sum()), "n_cohort": int((z_ok & df["pay"].notna()).sum()),
+            "n_connecticut": int((z_ok & (df["state"] == "CT")).sum()),
+            "pearson_with_county_svi": float(sub[["svi_po_zip", "svi_overall"]].corr().iloc[0, 1]),
+            "pearson_with_county_patient_origin": float(sub[["svi_po_zip", "svi_po"]].dropna().corr().iloc[0, 1]),
+            "same_fifth_as_county_svi": float((A.groups_quantile(sub, "svi_po_zip") == A.groups_quantile(sub, "svi_overall")).mean()),
+            "within_county_sd_median": float(within["svi_po_zip"].std().median()),
+            "within_county_range_median": float((within["svi_po_zip"].max() - within["svi_po_zip"].min()).median()),
+            "n_multi_hospital_counties": int(within.ngroups),
+            "design": z_sum,
+            "bootstrap": A.county_bootstrap(zf, lambda f: A.groups_quantile(f, "svi_po_zip"), "pay", reps=reps)}
+        R["bootstrap_estimate_gap"]["patient_origin_zip"] = bootstrap_gap(R["patient_origin_zip"]["bootstrap"], z_sum)
     # why resampled values are shifted: two diagnostic schemes for the replacement design
     diag = {}
     for scheme in ("fixed_medians", "half_sample"):

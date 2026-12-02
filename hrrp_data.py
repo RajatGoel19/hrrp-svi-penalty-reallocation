@@ -256,6 +256,40 @@ def patient_origin_index(hsaf: pd.DataFrame, zcta_county: pd.DataFrame, svi: pd.
     return out.reset_index()[["ccn", "po_index", "po_cases", "po_mapped_share"]]
 
 
+def load_svi_zcta(path=None) -> pd.DataFrame | None:
+    """CDC/ATSDR SVI 2022 for ZIP Code Tabulation Areas: zcta, svi_zcta (overall rank among ZCTAs; NaN when not ranked)."""
+    if path is None:
+        base = EXT / "svi_zcta" / "SVI_2022_US_ZCTA.csv"
+        path = base if base.exists() else base.with_name(base.name + ".gz")      # the archive ships the gzip
+    if not Path(path).exists():
+        return None
+    z = pd.read_csv(path, dtype=str, usecols=["FIPS", "RPL_THEMES"], encoding="utf-8-sig")
+    v = pd.to_numeric(z["RPL_THEMES"], errors="coerce")
+    return pd.DataFrame({"zcta": z["FIPS"].str.strip().str.zfill(5), "svi_zcta": v.where(v >= 0)})
+
+
+def patient_origin_index_zip(hsaf: pd.DataFrame, svi_zcta: pd.DataFrame, suppressed_as=None) -> pd.DataFrame:
+    """Case-weighted mean ZCTA-level SVI of the ZIP codes a hospital's Medicare inpatients live in.
+
+    Same construction as patient_origin_index, but each ZIP code takes the SVI rank of
+    its own tabulation area instead of its county's rank, so hospitals that draw from
+    different neighborhoods of one county get different values. Returns ccn,
+    po_zip_index, po_zip_mapped_share (share of cases in ZIP codes with a ZCTA rank).
+    """
+    h = hsaf.copy()
+    h["w"] = h["cases"] if suppressed_as is None else h["cases"].fillna(float(suppressed_as))
+    h = h[h["w"].notna() & (h["w"] > 0)]
+    h["v"] = h["zip"].map(svi_zcta.set_index("zcta")["svi_zcta"])
+    ok = h["v"].notna()
+    tot = h.groupby("ccn")["w"].sum().rename("tot")
+    mapped = h[ok].groupby("ccn")["w"].sum().rename("mapped")
+    num = (h.loc[ok, "v"] * h.loc[ok, "w"]).groupby(h.loc[ok, "ccn"]).sum().rename("num")
+    out = pd.concat([tot, mapped, num], axis=1).fillna({"mapped": 0.0})
+    out["po_zip_index"] = out["num"] / out["mapped"].where(out["mapped"] > 0)
+    out["po_zip_mapped_share"] = out["mapped"] / out["tot"]
+    return out.reset_index()[["ccn", "po_zip_index", "po_zip_mapped_share"]]
+
+
 def own_county_share(hsaf: pd.DataFrame, zcta_county: pd.DataFrame, hosp: pd.DataFrame) -> pd.Series:
     """Share of a hospital's published, county-assigned HSAF cases whose ZIP code is assigned to the hospital's own county.
 
@@ -401,4 +435,10 @@ def build(supplemental=None, adi=True) -> pd.DataFrame:
     else:
         for c in ("svi_po", "po_cases", "po_mapped_share", "own_county_share"):
             df[c] = np.nan
+    zsvi = load_svi_zcta()
+    if hsaf is not None and zsvi is not None:
+        pz = patient_origin_index_zip(hsaf, zsvi).rename(columns={"po_zip_index": "svi_po_zip"})
+        df = df.merge(pz, on="ccn", how="left")
+    else:
+        df["svi_po_zip"], df["po_zip_mapped_share"] = np.nan, np.nan
     return df

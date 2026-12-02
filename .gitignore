@@ -31,3 +31,5 @@ __pycache__/
 data/external/hsaf_2023/*.csv
 data/raw/fy2025/*.zip
 data/raw/fy2025/508-*.csv
+
+data/external/svi_zcta/*.csv
