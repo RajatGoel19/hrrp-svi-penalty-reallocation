@@ -26,3 +26,8 @@ __pycache__/
 *.pyc
 .venv/
 .ipynb_checkpoints/
+
+# Large or duplicate copies of public inputs (the archive ships the gzip and the workbook)
+data/external/hsaf_2023/*.csv
+data/raw/fy2025/*.zip
+data/raw/fy2025/508-*.csv
