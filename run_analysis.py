@@ -380,6 +380,7 @@ def main_design(df: pd.DataFrame, reps: int, tag: str = "") -> dict:
 
     out["bootstrap"] = A.county_bootstrap(df, lambda f: A.groups_quantile(f, "svi_overall"), "pay", reps=reps, return_draws=True)
     out["bootstrap_estimate_gap"] = bootstrap_gap(out["bootstrap"], out["summary"])
+    info = info.assign(svi_po=info["svi_po"].where(info["po_mapped_share"] >= PO_MIN_SHARE))     # coverage rule, as in the analysis
     keep = res.join(info[["svi_overall", "svi_po", "dual_proportion", "peer_group", "county_fips", "state",
                           "region", "total_cases", "mean_err"]])
     keep.to_csv(TAB / f"hospital_level_results{tag}.csv", index=False)

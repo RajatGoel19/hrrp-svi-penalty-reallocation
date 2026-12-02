@@ -13,7 +13,7 @@ published payment adjustment for every hospital from public files and then asks 
 the CDC/ATSDR Social Vulnerability Index (SVI) of the hospital's county, either in place of dual share or in addition to it. It is
 a policy simulation. It makes no causal claim and does not treat SVI as a better predictor of readmissions.
 
-## Correction notice (version 2.0.0, November 2026)
+## Correction notice (version 2.0.0, December 2026)
 
 Releases 1.0.0 to 1.0.7 contained two errors. Version 2.0.0 corrects both, and the results below replace everything reported
 earlier.
@@ -38,7 +38,7 @@ FY 2026, 2,926 hospitals with a county SVI and Medicare payment data. Total pena
 Intervals come from 2,000 resamples of counties (see Method, Uncertainty).
 
 - Replacing dual-share groups with fifths of county SVI moves 3.7% of penalty dollars between hospitals
-  (95% interval, 2.6% to 4.1%).
+  (95% interval, 2.5% to 4.9%).
 - Penalties fall 8.9% for the fifth of hospitals in the most vulnerable counties and rise
   10.0% for hospitals in the highest dual-share peer group. The two measures pick out different hospitals
   (Spearman correlation 0.30).
@@ -135,9 +135,9 @@ difference between them. Hospitals with no county are treated as their own clust
 returns the published reductions and the reported estimates (`run_analysis.py` checks this). The hospitals are nearly the full population in the program,
 so the intervals show how much a result depends on which counties are present. Resampled values are not centered on the estimates (the
 median resampled gross reallocation is 4.4%), because medians estimated again in a resample are
-noisier and the two designs take their medians from different groups, so the noise does not cancel. For changes in groups of hospitals
-each interval is the estimate plus or minus 1.96 standard deviations of the resampled values; for dollars moved and hospitals changing
-status it is the bias-corrected percentile interval. All forms are in `outputs/results.json`.
+noisier and the two designs take their medians from different groups, so the noise does not cancel. Each interval is the estimate
+plus or minus 1.96 standard deviations of the resampled values; percentile, basic and bias-corrected forms are also in
+`outputs/results.json`.
 
 ## How to run
 
@@ -163,8 +163,8 @@ or open `Paper1_HRRP_Penalty_Reallocation.ipynb` and run all cells, which does t
 
 ## Limitations
 
-- County SVI describes where a hospital is located. Hospitals in the same county share a value, and the patient-origin index is still
-  built from county values.
+- County SVI describes where a hospital is located. Hospitals in the same county share a value. The main patient-origin index is built
+  from county values; the ZIP-level version varies within a county and gives less relief.
 - Dollar amounts rest on an approximate payment base.
 - The excess readmission ratios come from CMS's national hierarchical models; re-estimating them within new peer groups would need
   patient-level claims.

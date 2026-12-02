@@ -16,7 +16,7 @@ N_GROUPS = 5
 BOOT_REPS = 2000
 SEED = 42
 NORMAL = NormalDist()
-BIAS_CORRECTED = ("gross_share", "net_share", "status_changed")     # quantities that resampling noise can only raise
+BIAS_CORRECTED = ()      # keys reported with the bias-corrected form; empty, because its lower limit rests on single draws
 Z95 = NORMAL.inv_cdf(0.975)
 
 
@@ -210,13 +210,13 @@ def county_bootstrap(df: pd.DataFrame, group_fn, weight_col: str = "pay", reps: 
     Intervals. Group medians re-estimated in a resample are noisier than the
     full-data medians, and the two arms take their medians from different groups
     of hospitals, so the added noise does not cancel in the difference and the
-    resampled values are not centred on the estimates (`resample_median`). For
-    changes in groups of hospitals the reported 95% interval is the estimate plus
-    or minus 1.96 standard deviations of the resampled values (`se`). For the
-    quantities that noise can only push upward (dollars moved between hospitals
-    or groups, and hospitals changing penalty status; see `BIAS_CORRECTED`) the
-    reported interval is the bias-corrected percentile interval. Every form
-    (normal, percentile, basic, bias-corrected) is returned as well. The hospitals are
+    resampled values are not centred on the estimates (`resample_median`). The
+    reported 95% interval is the estimate plus or minus 1.96 standard deviations
+    of the resampled values (`se`). The shift is largest for quantities that
+    noise can only push upward (dollars moved, hospitals changing status).
+    Percentile, basic and bias-corrected percentile intervals are returned as
+    well; the bias-corrected lower limit for those quantities falls at the very
+    edge of the resampled values and is not used. The hospitals are
     nearly the full population in the program, so an interval shows how much an
     estimate depends on which counties are present.
 
@@ -334,8 +334,7 @@ def county_bootstrap(df: pd.DataFrame, group_fn, weight_col: str = "pay", reps: 
                              "bottom_fifth_mean_delta_pp": med[("by_index_fifth", 1, "mean_delta_pp")],
                              "top_fifth_net_share_own": med[("by_index_fifth", 5, "net_share_own")],
                              "top_dual_net_share_own": med[("by_dual_group", 5, "net_share_own")]},
-        "interval": "estimate +/- 1.96 standard deviations of the resampled values; bias-corrected percentile for "
-                    + ", ".join(BIAS_CORRECTED),
+        "interval": "estimate +/- 1.96 standard deviations of the resampled values",
         "scheme": scheme, "reps": reps, "n_clusters": int(len(uniq))})
     return out
 

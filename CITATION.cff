@@ -20,9 +20,9 @@ authors:
   - given-names: Aashis
     family-names: Luitel
     affiliation: University of the Cumberlands
-version: 2.0.0
+version: 2.0.2
 doi: 10.5281/zenodo.21269651
-date-released: "2026-12-01"
+date-released: "2026-12-02"
 license: MIT
 repository-code: "https://github.com/RajatGoel19/hrrp-svi-penalty-reallocation"
 keywords:

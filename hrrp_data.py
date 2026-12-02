@@ -354,8 +354,8 @@ def load_zcta_overlap(path=None) -> dict | None:
 def reconcile_counties(hosp: pd.DataFrame, svi: pd.DataFrame, hsaf, zcta_county, overlap) -> pd.DataFrame:
     """Settle conflicts between the county CMS names for a hospital and the hospital's ZIP code.
 
-    A conflict is a hospital linked by county name whose ZIP code (payment file,
-    else General Information) lies in a ZIP Code Tabulation Area that does not
+    A conflict is a hospital linked by county name for which a ZIP code on record
+    (payment file first, then General Information) lies in a ZIP Code Tabulation Area that does not
     touch the named county at all. For each conflict the two candidates are the
     named county and the county that holds most of that ZIP area's land; the
     hospital is assigned to the candidate in which more of its published Hospital

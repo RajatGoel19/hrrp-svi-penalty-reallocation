@@ -909,20 +909,20 @@
     }
    },
    "gross_share": [
-    0.026095248524308508,
-    0.040790721744948924
+    0.02457847839393048,
+    0.04870100952979708
    ],
    "net_share": [
-    0.013357416556072328,
-    0.038544249651182715
+    0.013691001122109168,
+    0.04100506751311138
    ],
    "slope": [
     -0.11221320838217311,
     -0.04176322515072372
    ],
    "status_changed": [
-    0.01492864942503939,
-    0.027169033271468454
+    0.012658029594322733,
+    0.03382180635919743
    ],
    "top_minus_bottom_fifth_pp": [
     -0.09388833032291022,
@@ -2163,7 +2163,7 @@
     "top_fifth_net_share_own": -0.0778392166983061,
     "top_dual_net_share_own": 0.10689574130014004
    },
-   "interval": "estimate +/- 1.96 standard deviations of the resampled values; bias-corrected percentile for gross_share, net_share, status_changed",
+   "interval": "estimate +/- 1.96 standard deviations of the resampled values",
    "scheme": "bootstrap",
    "reps": 2000,
    "n_clusters": 1382
@@ -3261,20 +3261,20 @@
    }
   },
   "gross_share": [
-   0.017236812935755155,
-   0.03695329061212408
+   0.01827144962176745,
+   0.038669614070129726
   ],
   "net_share": [
-   0.014830653607212018,
-   0.03716040603012861
+   0.01558036997929392,
+   0.03797095087848266
   ],
   "slope": [
    -0.1045451379377477,
    -0.04090151520413545
   ],
   "status_changed": [
-   0.008539959767944753,
-   0.02090025908408946
+   0.008223513569118268,
+   0.025952836396705384
   ],
   "top_minus_bottom_fifth_pp": [
    -0.06852326149061935,
@@ -4515,7 +4515,7 @@
    "top_fifth_net_share_own": -0.04207957383364542,
    "top_dual_net_share_own": 0.0039588923281679775
   },
-  "interval": "estimate +/- 1.96 standard deviations of the resampled values; bias-corrected percentile for gross_share, net_share, status_changed",
+  "interval": "estimate +/- 1.96 standard deviations of the resampled values",
   "scheme": "bootstrap",
   "reps": 2000,
   "n_clusters": 1382
@@ -4746,20 +4746,20 @@
    }
   },
   "gross_share": [
-   0.01863999919343258,
-   0.02896350818959146
+   0.018744271930863057,
+   0.03242763639745268
   ],
   "net_share": [
-   0.008390973083763317,
-   0.02246920496121824
+   0.007761006955572339,
+   0.023121804337248475
   ],
   "slope": [
    -0.09930944019119237,
    -0.05456636160464026
   ],
   "status_changed": [
-   0.010273436517587373,
-   0.022743404231680746
+   0.011216134532901895,
+   0.026377850429504118
   ],
   "top_minus_bottom_fifth_pp": [
    -0.0737749616316888,
@@ -6000,7 +6000,7 @@
    "top_fifth_net_share_own": -0.06804554411909428,
    "top_dual_net_share_own": 0.030038246172083838
   },
-  "interval": "estimate +/- 1.96 standard deviations of the resampled values; bias-corrected percentile for gross_share, net_share, status_changed",
+  "interval": "estimate +/- 1.96 standard deviations of the resampled values",
   "scheme": "bootstrap",
   "reps": 2000,
   "n_clusters": 1382
@@ -6231,20 +6231,20 @@
    }
   },
   "gross_share": [
-   0.02806905513287742,
-   0.047135761423052654
+   0.02848771020617341,
+   0.050407289507864134
   ],
   "net_share": [
-   0.018165740890245266,
-   0.04357249101921078
+   0.016543183099119597,
+   0.040596836270228503
   ],
   "slope": [
    -0.12432838329804978,
    -0.05564377810811412
   ],
   "status_changed": [
-   0.016425844879120133,
-   0.033798073421306384
+   0.0158320053840696,
+   0.03806870383578856
   ],
   "top_minus_bottom_fifth_pp": [
    -0.09570263453969048,
@@ -7485,7 +7485,7 @@
    "top_fifth_net_share_own": -0.07431725208223645,
    "top_dual_net_share_own": 0.09403264422657905
   },
-  "interval": "estimate +/- 1.96 standard deviations of the resampled values; bias-corrected percentile for gross_share, net_share, status_changed",
+  "interval": "estimate +/- 1.96 standard deviations of the resampled values",
   "scheme": "bootstrap",
   "reps": 2000,
   "n_clusters": 1382
@@ -8068,20 +8068,20 @@
     }
    },
    "gross_share": [
-    0.02285486662408759,
-    0.03714741194967872
+    0.022690388856847876,
+    0.041742937655174214
    ],
    "net_share": [
-    0.008414652027230731,
-    0.02902337365999579
+    0.007813672634456093,
+    0.028536343130026197
    ],
    "slope": [
     -0.0755278639681727,
     -0.02078350343559218
    ],
    "status_changed": [
-    0.01636027253778185,
-    0.03424125024907946
+    0.016574861056631057,
+    0.03685220396973098
    ],
    "top_minus_bottom_fifth_pp": [
     -0.05892398714506984,
@@ -9322,7 +9322,7 @@
     "top_fifth_net_share_own": -0.04857852164161431,
     "top_dual_net_share_own": 0.08969614179147711
    },
-   "interval": "estimate +/- 1.96 standard deviations of the resampled values; bias-corrected percentile for gross_share, net_share, status_changed",
+   "interval": "estimate +/- 1.96 standard deviations of the resampled values",
    "scheme": "bootstrap",
    "reps": 2000,
    "n_clusters": 1382
@@ -10429,20 +10429,20 @@
     }
    },
    "gross_share": [
-    0.028242582490266926,
-    0.0493272074267702
+    0.029494393372181016,
+    0.05146038697609667
    ],
    "net_share": [
-    0.00839085272077448,
-    0.029118923583381428
+    0.0073688472563317575,
+    0.032577040696067386
    ],
    "slope": [
     -0.07574661659155561,
     -0.014859420577759196
    ],
    "status_changed": [
-    0.020963086846648268,
-    0.04091774083925135
+    0.022441203205620208,
+    0.04282052351089917
    ],
    "top_minus_bottom_fifth_pp": [
     -0.057104584958009255,
@@ -11683,7 +11683,7 @@
     "top_fifth_net_share_own": -0.04135067503461969,
     "top_dual_net_share_own": 0.1156679767871387
    },
-   "interval": "estimate +/- 1.96 standard deviations of the resampled values; bias-corrected percentile for gross_share, net_share, status_changed",
+   "interval": "estimate +/- 1.96 standard deviations of the resampled values",
    "scheme": "bootstrap",
    "reps": 2000,
    "n_clusters": 1418
@@ -12045,20 +12045,20 @@
     }
    },
    "gross_share": [
-    0.013026028238945398,
-    0.028480796025508102
+    0.012344946018075342,
+    0.03291487547852101
    ],
    "net_share": [
-    0.009381793311425322,
-    0.028921051351462144
+    0.009959003996139476,
+    0.032220068194752274
    ],
    "slope": [
     -0.07464376836414038,
     -0.015605725800492298
    ],
    "status_changed": [
-    0.00921603357234079,
-    0.020469312027858084
+    0.007656014025964598,
+    0.026334468638889243
    ],
    "top_minus_bottom_fifth_pp": [
     -0.04783996214877627,
@@ -13299,7 +13299,7 @@
     "top_fifth_net_share_own": -0.029516435502478695,
     "top_dual_net_share_own": 0.0009817534996176326
    },
-   "interval": "estimate +/- 1.96 standard deviations of the resampled values; bias-corrected percentile for gross_share, net_share, status_changed",
+   "interval": "estimate +/- 1.96 standard deviations of the resampled values",
    "scheme": "bootstrap",
    "reps": 2000,
    "n_clusters": 1418

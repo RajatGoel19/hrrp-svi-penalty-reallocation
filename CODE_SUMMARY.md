@@ -25,6 +25,7 @@ The analysis is three modules, a runner, and a figure script. The notebook calls
 | `link_counties(...)` | County by name, then Connecticut town, then provider ZIP code; records the method used |
 | `reconcile_counties(...)` | Where the named county and the hospital's ZIP code conflict, assigns the county that is home to more of the hospital's Medicare inpatients |
 | `load_hsaf()`, `patient_origin_index(...)`, `own_county_share(...)` | Hospital Service Area File and the patient-origin SVI built from it |
+| `load_svi_zcta()`, `patient_origin_index_zip(...)` | ZIP Code Tabulation Area SVI ranks and the ZIP-level patient-origin index |
 | `facility_err(E, N, elig)` | Discharge-weighted mean ERR over eligible measures |
 | `build(supplemental=None)` | One row per hospital with everything above |
 
@@ -42,7 +43,8 @@ The analysis is three modules, a runner, and a figure script. The notebook calls
 
 `run(reps)` builds the FY 2026 table, checks the reproduction (`validate`), describes the cohort (`cohort_tables`, `characteristics`),
 runs the replacement design in detail (`main_design`), every other design (`alternative_designs`), the patient-origin analysis
-(`patient_origin`), the regression models (`association_models`) and the FY 2025 replication, then writes `outputs/results.json` and
+(`patient_origin`, plus the ZIP-level version), the regression models (`association_models`), the FY 2025 replication of both main
+designs, paired comparisons between designs on the same resamples (`paired_difference`) and two bootstrap diagnostics, then writes `outputs/results.json` and
 the CSV tables.
 
 ## make_figures.py
